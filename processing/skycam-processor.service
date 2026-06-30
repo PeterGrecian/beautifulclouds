@@ -1,0 +1,44 @@
+[Unit]
+Description=Beautiful Clouds frame processor (hourly encode + day rerender + YouTube)
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/beautifulclouds/processing
+ExecStart=/usr/bin/python3 /opt/beautifulclouds/processing/processor.py
+
+# Paths (frames in, processed out). Defaults are ~/skycam-frames and
+# ~/skycam-processed; override here if needed.
+Environment="SKYCAM_INCOMING_DIR=%h/skycam-frames"
+Environment="SKYCAM_PROCESSED_DIR=%h/skycam-processed"
+Environment="FPS=60"
+Environment="HOUR_END_GRACE_MIN=2"
+Environment="CAMERA_NAME=sky"
+
+# --- Your AWS S3 publish target (REQUIRED) ---
+Environment="S3_BUCKET="
+Environment="S3_PREFIX=skycam/videos/"
+Environment="AWS_REGION=eu-west-1"
+
+# Retention: keep this many days of frames + processed data on disk; older
+# dated dirs are deleted once the day is encoded + uploaded. (today = day 0)
+Environment="RETAIN_DAYS=2"
+
+# YouTube + music. Set to 0 to disable. See youtube/ for OAuth setup and
+# LOCATION_NAME / YT_TITLE_FMT / YOUTUBE_LINKS_FOOTER for the video text.
+Environment="YOUTUBE_UPLOAD=1"
+Environment="ADD_MUSIC=1"
+
+Restart=on-failure
+RestartSec=10
+
+# Encode work yields to live frame ingest.
+Nice=10
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skycam-processor
+
+[Install]
+WantedBy=multi-user.target

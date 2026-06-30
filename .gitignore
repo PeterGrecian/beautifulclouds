@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Local config & secrets — never commit
+.env
+*.env.local
+youtube_token.json
+client_secret*.json
+
+# Music: keep the log, ignore the mp3s
+youtube/musicarchive/*.mp3
+music.mp3
+
+# Captured / processed data must never land in git
+skycam-frames/
+skycam-processed/
+skycam-rerender/
+*.jpg
+*.mp4
+*.partial
+
+# Keep the painted tree mask (it's a tiny PNG asset, not data)
+!processing/tree_mask.png

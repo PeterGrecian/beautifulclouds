@@ -1,0 +1,24 @@
+# Beautiful Clouds dependencies.
+#
+# Capture host (Raspberry Pi):
+#   picamera2 + libcamera must come from apt, not pip:
+#     sudo apt install python3-picamera2 python3-pil
+#   The capture daemon + uploader need only picamera2, Pillow (and stdlib).
+#
+# Processing host (any Linux box with ffmpeg):
+#   sudo apt install ffmpeg
+#   then pip install the packages below.
+
+# Image processing (processor.py)
+Pillow>=10.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+watchdog>=3.0.0
+
+# AWS S3 publish
+boto3>=1.28.0
+
+# YouTube upload (youtube/)
+google-api-python-client>=2.0.0
+google-auth>=2.0.0
+google-auth-oauthlib>=1.0.0

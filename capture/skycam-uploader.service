@@ -1,0 +1,26 @@
+[Unit]
+Description=Beautiful Clouds uploader (tmpfs buffer -> frames dir)
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/beautifulclouds/capture
+ExecStart=/usr/bin/python3 /opt/beautifulclouds/capture/uploader.py
+Restart=always
+RestartSec=10
+
+Environment="SKYCAM_BUFFER_DIR=/var/lib/skycam-buffer"
+# Destination for completed frames. Typically an NFS mount of the processing
+# host's ~/skycam-frames, or a local dir if you process on the same machine.
+Environment="SKYCAM_DEST_DIR=%h/skycam-frames"
+# Optional: a command to run on a buffer-full warning (receives the alert
+# title as its last argument). Leave unset to just log.
+# Environment="SKYCAM_ALERT_CMD=/usr/local/bin/my-alert"
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skycam-uploader
+
+[Install]
+WantedBy=multi-user.target

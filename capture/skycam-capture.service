@@ -1,0 +1,28 @@
+[Unit]
+Description=Beautiful Clouds capture daemon (fixed-cadence sky capture)
+After=network.target
+
+[Service]
+Type=simple
+# Set User/Group and paths for your install.
+User=%i
+WorkingDirectory=/opt/beautifulclouds/capture
+ExecStart=/usr/bin/python3 /opt/beautifulclouds/capture/skycam_daemon.py
+Restart=always
+RestartSec=10
+
+# Frames land in a small tmpfs buffer; the uploader drains it.
+Environment="SKYCAM_FRAME_DIR=/var/lib/skycam-buffer/day"
+
+# Capture cadence is time-critical — boost above default so other work
+# can't starve the capture loop.
+Nice=-5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skycam-capture
+
+[Install]
+WantedBy=multi-user.target
